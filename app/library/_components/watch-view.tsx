@@ -9,7 +9,6 @@ import { CommentsPanel } from "@/app/library/_components/comments-panel";
 import { ThumbnailButton } from "@/app/library/_components/thumbnail-button";
 import { useStoredBlob } from "@/app/library/_hooks/use-stored-blob";
 import { ChaptersPanel } from "@/app/recorder/_components/chapters-panel";
-import { ExportPanel } from "@/app/recorder/_components/export-panel";
 import { PlayerTools } from "@/app/recorder/_components/player-tools";
 import { RecordingActions } from "@/app/recorder/_components/recording-actions";
 import { RecordingTitle } from "@/app/recorder/_components/recording-title";
@@ -162,7 +161,6 @@ export function WatchView({ recording, onDeleted }: WatchViewProps) {
             playbackRef={playbackRef}
             onChange={changeChapters}
           />
-          {blob && <ExportPanel blob={blob} baseName={baseName} />}
         </aside>
       </div>
 

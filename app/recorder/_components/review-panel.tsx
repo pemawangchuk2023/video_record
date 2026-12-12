@@ -3,7 +3,6 @@
 import type { RefObject } from "react";
 import { YouTubeReadyPanel } from "@/app/_components/youtube/youtube-ready-panel";
 import { ChaptersPanel } from "@/app/recorder/_components/chapters-panel";
-import { ExportPanel } from "@/app/recorder/_components/export-panel";
 import { LibraryStatus } from "@/app/recorder/_components/library-status";
 import { OpenInEditor } from "@/app/recorder/_components/open-in-editor";
 import { PlayerTools } from "@/app/recorder/_components/player-tools";
@@ -124,7 +123,6 @@ export function ReviewPanel({
         {transcript.length > 0 && (
           <TranscriptPanel segments={transcript} baseName={baseName} playbackRef={playbackRef} />
         )}
-        <ExportPanel blob={blob} baseName={baseName} />
       </div>
 
       {info && (

@@ -10,8 +10,6 @@ export const NAV_LINKS: readonly NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/recorder", label: "Recorder" },
   { href: "/library", label: "Library" },
-  { href: "/convert", label: "Converter" },
-  { href: "/scan", label: "Scanner" },
 ];
 
 export const FOOTER_GROUPS: readonly { title: string; links: readonly NavLink[] }[] = [
@@ -20,8 +18,6 @@ export const FOOTER_GROUPS: readonly { title: string; links: readonly NavLink[] 
     links: [
       { href: "/recorder", label: "Screen recorder" },
       { href: "/library", label: "Your library" },
-      { href: "/convert", label: "File converter" },
-      { href: "/scan", label: "Document scanner" },
     ],
   },
   {

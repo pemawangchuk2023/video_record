@@ -39,8 +39,8 @@ export function Hero() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-12 rounded-full px-7 text-base">
-              <Link href="/convert">
-                Convert a file
+              <Link href="/library">
+                Your library
                 <ArrowRight className="size-4" />
               </Link>
             </Button>

@@ -1,4 +1,4 @@
-import { Check, Music } from "lucide-react";
+import { Check, Captions } from "lucide-react";
 
 const BARS = [0.5, 0.9, 0.6, 1, 0.7, 0.4, 0.8, 0.55, 0.95, 0.65, 0.45, 0.85];
 
@@ -73,11 +73,11 @@ export function ProductPreview() {
 
       <div className="absolute -top-5 -right-3 hidden items-center gap-3 rounded-2xl border bg-card/90 px-4 py-3 shadow-xl backdrop-blur motion-safe:animate-float [animation-delay:-3s] sm:flex lg:-right-8">
         <span className="flex size-9 items-center justify-center rounded-full bg-brand/15 text-brand">
-          <Music className="size-5" />
+          <Captions className="size-5" />
         </span>
         <div>
-          <p className="text-sm font-semibold">Converted to MP3</p>
-          <p className="text-xs text-muted-foreground">3.1 MB · in 2 seconds</p>
+          <p className="text-sm font-semibold">Captions ready</p>
+          <p className="text-xs text-muted-foreground">transcript · .srt</p>
         </div>
       </div>
     </div>

@@ -13,8 +13,7 @@ export function SiteFooter() {
             {SITE_NAME}
           </Link>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Record your screen and convert video and audio — free, with no
-            account, right in your browser.
+            Record your screen — free, with no account, right in your browser.
           </p>
           <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
             <ShieldCheck className="size-4 text-brand" aria-hidden="true" />

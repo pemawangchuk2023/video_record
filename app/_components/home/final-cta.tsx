@@ -11,8 +11,7 @@ export function FinalCta() {
           Ready when you are.
         </h2>
         <p className="max-w-xl text-lg text-muted-foreground">
-          Open the recorder and hit Start — or drop a file into the converter.
-          No sign-up, no waiting.
+          Open the recorder and hit Start. No sign-up, no waiting.
         </p>
         <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
           <Button asChild size="lg" className="h-12 rounded-full px-7 text-base shadow-lg shadow-brand/25">
@@ -22,8 +21,8 @@ export function FinalCta() {
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg" className="h-12 rounded-full px-7 text-base">
-            <Link href="/convert">
-              Convert a file
+            <Link href="/library">
+              Your library
               <ArrowRight className="size-4" />
             </Link>
           </Button>

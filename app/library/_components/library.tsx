@@ -83,7 +83,7 @@ export function Library() {
     const parts = [
       result.added > 0 ? `Added ${result.added} video${result.added === 1 ? "" : "s"}.` : null,
       result.rejected.length > 0
-        ? `Not MP4 video, so left out: ${result.rejected.join(", ")}. The Converter can turn other formats into MP4.`
+        ? `Not MP4 video, so left out: ${result.rejected.join(", ")}.`
         : null,
       result.full ? "Browser storage is full — the rest weren't added. Free up space below and try again." : null,
     ].filter(Boolean);

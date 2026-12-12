@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s · Screen Recorder",
   },
   description:
-    "Record your screen, voice and webcam as a sharp MP4 with live English captions, and convert video and audio to any format. Runs entirely in your browser — nothing is uploaded.",
+    "Record your screen, voice and webcam as a sharp MP4 with live English captions, and keep every take in a private library. Runs entirely in your browser — nothing is uploaded.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

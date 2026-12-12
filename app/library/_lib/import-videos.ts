@@ -10,7 +10,7 @@ export interface ImportResult {
 
 // MP4 and MOV files announce themselves with "ftyp" right after the first
 // four bytes. The library names and plays everything as MP4, so other
-// containers are turned away (the Converter can make an MP4 of them).
+// containers are turned away.
 async function isMp4(file: Blob): Promise<boolean> {
   const head = new Uint8Array(await file.slice(4, 8).arrayBuffer());
   return String.fromCharCode(...head) === "ftyp";
