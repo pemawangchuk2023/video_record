@@ -1,4 +1,5 @@
 import { cameraCrop } from "@/app/recorder/_lib/bubble-geometry";
+import { even, evenOffset, visiblePart } from "@/app/recorder/_lib/frame-rect";
 import type { CameraFraming, ScreenArea, StackedLayout } from "@/app/recorder/_lib/types";
 import { TIKTOK_SCREEN_SHARE } from "@/constants/recorder";
 
@@ -11,10 +12,6 @@ export interface Region {
   y: number;
   width: number;
   height: number;
-}
-
-function even(value: number): number {
-  return Math.max(2, Math.round(value / 2) * 2);
 }
 
 // The resolution setting's landscape size, turned on its side: 1080p
@@ -62,18 +59,24 @@ export function createStackedPainter(
   // right against the divider. An area of a different shape leaves plain
   // black above it (or at its sides) — never a dark band between the halves.
   const drawScreen = (screen: VideoFrame, region: Region) => {
-    const sw = screen.displayWidth * area.width;
-    const sh = screen.displayHeight * area.height;
+    // The chosen area, measured inside the part of the frame that holds
+    // picture rather than its padded-out coded size.
+    const visible = visiblePart(screen);
+    const sw = visible.width * area.width;
+    const sh = visible.height * area.height;
     const scale = Math.min(region.width / sw, region.height / sh);
-    const drawWidth = sw * scale;
-    const drawHeight = sh * scale;
+    // Whole even pixels on every edge: a fractional edge is antialiased
+    // against the black behind it, and that soft column is what flickers
+    // green or blue once 4:2:0 chroma and the encoder get hold of it.
+    const drawWidth = Math.min(region.width, even(sw * scale));
+    const drawHeight = Math.min(region.height, even(sh * scale));
     ctx.drawImage(
       screen,
-      screen.displayWidth * area.x,
-      screen.displayHeight * area.y,
+      visible.x + visible.width * area.x,
+      visible.y + visible.height * area.y,
       sw,
       sh,
-      region.x + (region.width - drawWidth) / 2,
+      region.x + evenOffset(region.width - drawWidth),
       region.y + region.height - drawHeight,
       drawWidth,
       drawHeight

@@ -1,4 +1,5 @@
 import { bubbleRect, cameraCrop } from "@/app/recorder/_lib/bubble-geometry";
+import { even, fitRect, visiblePart } from "@/app/recorder/_lib/frame-rect";
 import { createStackedPainter, stackedFrameSize } from "@/app/recorder/_lib/stacked-layout";
 import type {
   BubblePosition,
@@ -55,10 +56,6 @@ export function isVideoCompositorSupported(): boolean {
     typeof OffscreenCanvas === "function" &&
     typeof VideoFrame === "function"
   );
-}
-
-function even(value: number): number {
-  return Math.max(2, Math.round(value / 2) * 2);
 }
 
 // Keep the shared screen's aspect ratio (no stretching) and never upscale.
@@ -331,12 +328,8 @@ export function createVideoCompositor(
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, width, height);
 
-    const scale = Math.min(
-      width / screen.displayWidth,
-      height / screen.displayHeight
-    );
-    const drawWidth = screen.displayWidth * scale;
-    const drawHeight = screen.displayHeight * scale;
+    const source = visiblePart(screen);
+    const target = fitRect(screen.displayWidth, screen.displayHeight, width, height);
     ctx.save();
     if (mirrorScreen) {
       ctx.translate(width, 0);
@@ -344,10 +337,14 @@ export function createVideoCompositor(
     }
     ctx.drawImage(
       screen,
-      (width - drawWidth) / 2,
-      (height - drawHeight) / 2,
-      drawWidth,
-      drawHeight
+      source.x,
+      source.y,
+      source.width,
+      source.height,
+      target.x,
+      target.y,
+      target.width,
+      target.height
     );
     ctx.restore();
 
